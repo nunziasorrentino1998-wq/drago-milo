@@ -1,0 +1,22 @@
+DRAGO MILO - GUIDA RAPIDA
+
+1) Estrai lo ZIP. I quattro file devono rimanere nella stessa cartella.
+2) Per provare l'interfaccia sul PC, fai doppio clic su index.html. Per testare installazione/offline usa GitHub Pages (file:// non abilita il service worker).
+3) Crea un account gratuito su github.com, crea un repository pubblico (es. drago-milo), carica i quattro file nella radice del repository tramite Add file > Upload files > Commit changes.
+4) Apri Settings > Pages, scegli Deploy from a branch, Branch main, cartella /(root), poi Save. Dopo la pubblicazione, apri https://TUO-USERNAME.github.io/drago-milo/.
+5) Android Chrome: apri il sito HTTPS > menu tre puntini > Installa app / Aggiungi a schermata Home.
+6) iPhone Safari: apri il sito HTTPS > Condividi > Aggiungi alla schermata Home > Aggiungi.
+7) Per funzionare offline, visita almeno una volta l'app con connessione e attendi che le risorse vengano memorizzate.
+
+MODIFICHE:
+Apri index.html con un editor di testo. In cima allo script trovi DURATA_SECONDI=180, PIN_GENITORI='1234', FASCE e DATA_TEST=null.
+Per testare il timer, modifica DURATA_SECONDI=12. Per testare i giorni imposta DATA_TEST='2027-01-03T08:30:00' e cambia la data prima di ricaricare la pagina. Per una prova realistica del passaggio di livello, usa un giorno per volta e completa due lavaggi simulando orari 08:30 e 12:30 (o 17:30), poi passa al giorno successivo. Non usare DATA_TEST in produzione.
+
+CINQUE TEST:
+1. Timer normale: 180 secondi, quattro zone da 45 secondi, fanfara e bollino solo alla fine.
+2. Timer breve: imposta 12 secondi, verifica quattro zone da 3 secondi, pausa, ripresa e annullamento senza bollino.
+3. Slot: simula 08:30, completa; un secondo lavaggio mattutino non assegna un altro bollino. Simula 12:30 per il secondo bollino.
+4. Sequenza: simula sette date consecutive, con due lavaggi completati per data; al settimo giorno si sblocca il livello seguente.
+5. Giorno incompleto: dopo alcuni giorni validi simula un giorno con zero o un bollino, poi passa al successivo; la sequenza torna a zero ma i capitoli conquistati rimangono. Prova anche correzione bollini e reset nell'area genitori.
+
+NOTE: Nessun account o tracciamento. I progressi sono nel localStorage del browser/dispositivo; eliminando i dati del sito si perdono. Il PIN è una barriera contro tocchi accidentali. Su iPhone l'installazione dipende dalle funzionalità di Safari/iOS; il manifest SVG può non essere usato come icona da tutte le versioni. Il timer si mette in pausa se l'app passa in background. Per modifiche future a file offline potrebbe essere necessario incrementare il nome CACHE in sw.js.
